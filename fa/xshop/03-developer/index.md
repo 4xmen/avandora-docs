@@ -26,6 +26,10 @@ features:
     details: کامپوننت‌های vuejs
     link: ./vue-components/address-input.md
     linkText: مشاهده
+  - title: Helper
+    details: توابع تسهیل کننده سامانه
+    link: ./helper-functions.md
+    linkText: مشاهده  
   - title: Controllers
     details: کنترلر‌ها
     link: ./controller

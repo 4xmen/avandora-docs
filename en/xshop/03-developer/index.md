@@ -26,6 +26,10 @@ features:
     details: Vue.js components
     link: ./vue-components/address-input.md
     linkText: View
+  - title: Helper
+    details: System helper function
+    link: ./helper-functions.md
+    linkText: View
   - title: Controllers
     details: Controllers
     link: ./controller
