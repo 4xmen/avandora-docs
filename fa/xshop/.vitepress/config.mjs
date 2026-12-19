@@ -6,7 +6,7 @@ const sections = ['01-getting-started', '02-consumer', '03-developer']
 
 const sidebar = generateSidebar(
     sections.map((dir) => ({
-        documentRootPath: '/xshop/',
+        documentRootPath: '/avandora/',
         // scanStartPath: dir,
         // resolvePath: `/${dir}/`,
         useTitleFromFileHeading: true,
@@ -19,9 +19,9 @@ const sidebar = generateSidebar(
 )
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-    title: "xShop v3",
-    base: '/xshop-docs/fa',
-    description: "xShop consumer & developer document",
+    title: "Avandora v3",
+    base: '/avandora-docs/fa',
+    description: "Avandora consumer & developer document",
     themeConfig: {
         // https://vitepress.dev/reference/default-theme-config
         nav: [
@@ -34,7 +34,7 @@ export default defineConfig({
         sidebar,
 
         socialLinks: [
-            {icon: 'github', link: 'https://github.com/4xmen/xshop'}
+            {icon: 'github', link: 'https://github.com/4xmen/avandora'}
         ],
 
         search: {

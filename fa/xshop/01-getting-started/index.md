@@ -2,9 +2,9 @@
 aside: false
 
 features:
-  - title: xshop چیست
+  - title: avandora چیست
     details: این سامانه چیست
-    link: /01-getting-started/01-what-is-xshop.md
+    link: /01-getting-started/01-what-is-avandora.md
     linkText: مطالعه
   - title: نصب کردن
     details: چگونه نصب کنیم؟

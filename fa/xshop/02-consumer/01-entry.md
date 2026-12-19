@@ -18,4 +18,4 @@
 
 صفحه ورود:
 
-![login.png](https://raw.githubusercontent.com/4xmen/xshop-docs/refs/heads/master/images/login.webp)
+![login.png](https://raw.githubusercontent.com/4xmen/avandora-docs/refs/heads/master/images/login.webp)

@@ -4,8 +4,8 @@
     "vitepress-sidebar": "^1.40.0"
   },
   "scripts": {
-    "dev": "vitepress dev xshop",
-    "build": "vitepress build xshop",
-    "preview": "vitepress preview xshop"
+    "dev": "vitepress dev avandora",
+    "build": "vitepress build avandora",
+    "preview": "vitepress preview avandora"
   }
 }

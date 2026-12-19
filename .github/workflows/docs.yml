@@ -47,11 +47,11 @@ jobs:
 
       - name: Assemble site
         run: |
-          test -f en/xshop/.vitepress/dist/index.html
-          test -f fa/xshop/.vitepress/dist/index.html
+          test -f en/avandora/.vitepress/dist/index.html
+          test -f fa/avandora/.vitepress/dist/index.html
           mkdir -p _site/fa
-          cp -r en/xshop/.vitepress/dist/. _site/
-          cp -r fa/xshop/.vitepress/dist/. _site/fa/
+          cp -r en/avandora/.vitepress/dist/. _site/
+          cp -r fa/avandora/.vitepress/dist/. _site/fa/
 
       - uses: actions/upload-pages-artifact@v3
         with:

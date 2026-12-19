@@ -1,47 +1,64 @@
-# xShop project license
-COMMITMENT TO OPEN SOURCE AND PERPETUAL FREE ACCESS
 
-STATEMENT OF COMMITMENT
+# مجوز پروژه Avandora
 
-This document serves as a formal declaration of our unwavering commitment to keep
-xShop, a Laravel-based software project, perpetually open source and free
-of charge for all users, in accordance with the GNU General Public License (GPL).
+ تعهد به متن‌باز بودن و دسترسی رایگان دائمی
 
-1. OPEN SOURCE COMMITMENT
-   We hereby commit that this project shall remain open source in perpetuity. The source
-   code will be continuously available for:
-   • Inspection and review by the community
-   • Modification and improvement by contributors
-   • Distribution and redistribution by users
-   • Use for any lawful purpose
+## بیانیه تعهد
 
-2. PERPETUAL FREE ACCESS
-   Under the terms of the GPL v3 (or later versions), we guarantee that:
-   • The software will never require payment or fees to download, install, or use
-   • No closed-source commercial versions will be created
-   • No "premium" or "enterprise" versions will restrict access
-   • All derivative works will maintain the same open-source freedoms
+این سند به‌عنوان اعلامیه‌ای رسمی از تعهد راسخ ما برای حفظ پروژه نرم‌افزاری Avandora (مبتنی بر Laravel) به‌صورت متن‌باز و رایگان برای تمامی کاربران، به‌طور دائمی و مطابق با مجوز عمومی همگانی گنو (GNU GPL) ارائه می‌شود.
 
-3. LICENSE PROTECTION
-   This project is licensed under the GNU General Public License v3.0 (or any later
-   version). All users benefit from the four core freedoms:
-   • Freedom to run the software for any purpose
-   • Freedom to study how the software works
-   • Freedom to redistribute copies
-   • Freedom to modify and improve the software
+## ۱. تعهد به متن‌باز بودن (Open Source Commitment)
 
-4. NON-REVOCATION
-   This commitment is irrevocable. Should project ownership or management change:
-   • The GPL license cannot be revoked
-   • Previous releases remain permanently free and open source
-   • The codebase cannot be converted to proprietary software
+بدین‌وسیله متعهد می‌شویم که این پروژه برای همیشه متن‌باز باقی بماند.
 
-5. COMMUNITY TRUST
-   We recognize that this project's value depends on community trust. We commit to:
-   • Maintaining transparent development practices
-   • Respecting user rights as outlined in the GPL
-   • Accepting contributions from the community
-   • Supporting the project's long-term sustainability
+کد منبع پروژه به‌صورت مستمر در دسترس خواهد بود تا جامعه توسعه‌دهندگان بتوانند:
 
-Date: 2017
-Project Maintainer: 4xmen team
+- کد را بررسی و ارزیابی کنند.
+- در آن تغییر ایجاد کرده و به بهبود آن کمک کنند.
+- نسخه‌هایی از آن را توزیع و بازتوزیع کنند.
+- از آن برای هر هدف قانونی استفاده کنند.
+
+## ۲. دسترسی رایگان دائمی (Perpetual Free Access)
+
+مطابق با مفاد مجوز GPL نسخه ۳ یا نسخه‌های بعدی، تضمین می‌کنیم که:
+
+- برای دانلود، نصب یا استفاده از نرم‌افزار، هیچ‌گاه هزینه یا مبلغی دریافت نخواهد شد.
+- هیچ نسخه تجاری با کد بسته (Closed Source) از این پروژه ایجاد نخواهد شد.
+- هیچ نسخه ویژه (Premium) یا سازمانی (Enterprise) که دسترسی کاربران را محدود کند، ارائه نخواهد شد.
+- تمامی آثار مشتق‌شده از پروژه، آزادی‌های متن‌باز خود را حفظ خواهند کرد.
+
+## ۳. حفاظت از مجوز (License Protection)
+
+این پروژه تحت مجوز GNU General Public License نسخه ۳.۰ یا هر نسخه بعدی آن منتشر شده است.
+
+تمامی کاربران از چهار آزادی اساسی زیر برخوردار هستند:
+
+- آزادی اجرای نرم‌افزار برای هر منظوری.
+- آزادی مطالعه نحوه عملکرد نرم‌افزار.
+- آزادی انتشار و توزیع مجدد نسخه‌های نرم‌افزار.
+- آزادی تغییر، اصلاح و بهبود نرم‌افزار.
+
+## ۴. غیرقابل لغو بودن تعهد (Non-Revocation)
+
+این تعهد غیرقابل لغو است.
+
+در صورت تغییر مالکیت یا مدیریت پروژه:
+
+- مجوز GPL قابل لغو نخواهد بود.
+- نسخه‌های منتشرشده قبلی برای همیشه رایگان و متن‌باز باقی خواهند ماند.
+- پایگاه کد پروژه نمی‌تواند به یک نرم‌افزار اختصاصی و انحصاری تبدیل شود.
+
+## ۵. اعتماد جامعه توسعه‌دهندگان (Community Trust)
+
+ما آگاه هستیم که ارزش این پروژه به اعتماد جامعه کاربران و توسعه‌دهندگان وابسته است.
+
+متعهد می‌شویم که:
+
+- شیوه‌های توسعه شفاف و قابل بررسی را حفظ کنیم.
+- به حقوق کاربران مطابق با مفاد مجوز GPL احترام بگذاریم.
+- مشارکت‌های جامعه توسعه‌دهندگان را بپذیریم.
+- از پایداری بلندمدت پروژه حمایت کنیم.
+
+تاریخ: ۲۰۱۷
+
+مدیران پروژه: تیم 4xmen

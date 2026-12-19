@@ -71,7 +71,7 @@ cd PROJECT
 
 
 ```bash
-git remote add upstream https://github.com/4xmen/xshop.git
+git remote add upstream https://github.com/4xmen/avandora.git
 git remote -v
 ```
 

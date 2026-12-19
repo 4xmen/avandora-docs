@@ -6,7 +6,7 @@
 
 نحوه نمایش و استفاده هر دو یک شکل است:
 
-![icon-picker.png](https://raw.githubusercontent.com/4xmen/xshop-docs/refs/heads/master/images/icon-picker.webp)
+![icon-picker.png](https://raw.githubusercontent.com/4xmen/avandora-docs/refs/heads/master/images/icon-picker.webp)
 
 ## چگونگی استفاده
 

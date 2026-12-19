@@ -3,8 +3,8 @@
 layout: home
 
 hero:
-  name: "xShop v3"
-  text: "xShop developer & consumer document"
+  name: "Avandora v3"
+  text: "Avandora developer & consumer document"
   tagline: سیستم فروشگاهی متن‌باز، بسیار قابل‌سفارشی‌سازی و آسان برای استفاده که بر پایهٔ Laravel ساخته شده است.
 
   actions:

@@ -9,7 +9,7 @@
 - js
 - css
 
-![code-editor.png](https://raw.githubusercontent.com/4xmen/xshop-docs/refs/heads/master/images/code-editor.webp)
+![code-editor.png](https://raw.githubusercontent.com/4xmen/avandora-docs/refs/heads/master/images/code-editor.webp)
 
 ## چگونگی استفاده
 
