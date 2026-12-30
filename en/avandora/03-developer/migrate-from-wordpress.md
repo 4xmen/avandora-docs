@@ -32,6 +32,9 @@ The data supported in the current implementation includes:
 - Content groups (Groups)
 - Posts and blog articles (Posts)
 - Store products (Products)
+- Customers and their billing and shipping addresses
+- WooCommerce orders and order line items
+- Post comments and product reviews (Comments)
 - Category images
 - Featured images of posts
 - Product images
@@ -39,7 +42,7 @@ The data supported in the current implementation includes:
 - Basic product inventory, price, and SKU data
 - Creation of redirects for URLs that have changed after the migration
 
-> **Note:** Transferring users, orders, invoices, and other store data is not implemented as a standalone operation in the current code. The presence of models for this data in the code does not mean that migrating it is supported.
+> **Note:** Some store data is not migrated. Customer passwords are left empty because WordPress password hashes are not compatible with Laravel. Product variations are not migrated; variation data is stored as JSON on the order line. Draft WooCommerce orders (`wc-checkout-draft`) are skipped. WordPress state and city names are kept as text in the address data, and the `state_id` and `city_id` fields stay empty.
 
 ## 2. Prerequisites
 
@@ -48,7 +51,7 @@ Before starting the migration, check the following items.
 ### 2.1. Source Site Prerequisites
 
 - The WordPress site must be accessible.
-- The WooCommerce plugin must be installed and active if you intend to transfer store products.
+- The WooCommerce plugin must be installed and active if you intend to transfer store products, orders, or product reviews.
 - The dedicated `xshift` plugin must be installed and active.
 - The plugin's API path must be accessible from the Avandora project.
 - The required images and files must be downloadable via URL.
@@ -99,6 +102,9 @@ The paths used in the current code are as follows:
 | `/categories` | Content groups |
 | `/posts` | Posts |
 | `/products` | Products |
+| `/customers` | Customers |
+| `/orders` | WooCommerce orders |
+| `/comments` | Post comments and product reviews |
 
 ### Part Two: The Laravel Artisan Command
 
@@ -291,7 +297,98 @@ Product stock status is mapped according to the following table:
 
 If a product has multiple images, the downloaded images are added to that product's media collection.
 
-### 6.5. Recommended Order of Command Execution
+### 6.5. Migrating Customers
+
+
+
+```bash
+php artisan xshift customer http://wp.test/
+```
+
+This command retrieves WordPress users from the `/customers` path and stores them in the `customers` table. Administrator users are not migrated.
+
+The data transferred in the current code:
+
+- Customer ID (the same as the WordPress user ID)
+- Name
+- Email
+- Mobile number, if it is valid and not already used
+- Registration date
+- Billing address
+- Shipping address
+
+Billing and shipping addresses are stored in the `addresses` table. An identical address is reused.
+
+A mobile number is left empty when it is longer than 15 characters or already used by another customer.
+
+The customer password is left empty because WordPress password hashes are not compatible with Laravel. Customers must reset their password after the migration.
+
+### 6.6. Migrating Orders
+
+
+
+```bash
+php artisan xshift order http://wp.test/
+```
+
+This command retrieves WooCommerce orders from the `/orders` path. Each order is stored as an invoice in the `invoices` table, and its line items are stored in the `orders` table. The invoice ID and line item IDs match the WooCommerce order ID.
+
+The data transferred in the current code:
+
+- Order ID and order number
+- Customer
+- Order status
+- Total price and currency
+- Payment method
+- Order line items: product, quantity, and line total
+- Variation attributes, stored as JSON in `orders.data`
+- Shipping address, or the billing address when no shipping address exists
+
+The WooCommerce order status is mapped as follows:
+
+| WooCommerce Status | Avandora Invoice Status |
+| --- | --- |
+| `completed` | `COMPLETED` |
+| `processing` | `PROCESSING` |
+| `pending` | `PENDING` |
+| `on-hold` | `PENDING` |
+| `failed` | `FAILED` |
+| `cancelled` | `CANCELED` |
+| `refunded` | `CANCELED` |
+
+The migration skips the following items and prints a warning:
+
+- Draft checkout orders (`wc-checkout-draft`).
+- Orders whose customer cannot be found.
+- Orders with no line items.
+- Line items whose product was not migrated.
+
+Run the `customer` and `product` operations before the `order` operation so that customers and products exist.
+
+### 6.7. Migrating Comments and Reviews
+
+
+
+```bash
+php artisan xshift comment http://wp.test/
+```
+
+This command retrieves post comments and product reviews from the `/comments` path and stores them in the `comments` table.
+
+The data transferred in the current code:
+
+- Comment ID (the same as the WordPress comment ID)
+- Author name and email
+- Comment content
+- Approval status
+- Parent comment ID, if available
+- IP address
+- Comment date
+- Related post or product
+
+Post comments are linked to `App\Models\Post`. Product reviews are linked to `App\Models\Product`. The migration skips comments whose post or product was not migrated, and prints a warning for each skipped comment.
+
+### 6.8. Recommended Order of Command Execution
 
 To fully migrate the supported content, the following order is recommended:
 
@@ -302,13 +399,16 @@ php artisan xshift group http://wp.test/
 php artisan xshift category http://wp.test/
 php artisan xshift post http://wp.test/
 php artisan xshift product http://wp.test/
+php artisan xshift customer http://wp.test/
+php artisan xshift order http://wp.test/
+php artisan xshift comment http://wp.test/
 ```
 
 Groups and categories are transferred first so that the required relational data is available in the target when posts and products are transferred.
 
-Although the current code does not directly depend on the existence of categories and groups in the post and product operations, the order above reduces the likelihood of foreign key errors.
+Products and customers are transferred before orders, and posts and products are transferred before comments, because orders and comments depend on the records that they refer to.
 
-**Important:** In the current version, there is no explicit check for the existence of group and category IDs before running the post and product operations. Therefore, you must make sure that the IDs received from WordPress are compatible with the structure of the target data.
+**Important:** In the current version, there is no explicit check for the existence of group and category IDs before running the post and product operations. When a post has no group, it is linked to the first group in the target. When a product has no category, it is linked to the first category in the target. When two products have the same SKU, the second product keeps an empty SKU. Make sure that the IDs received from WordPress are compatible with the structure of the target data.
 
 ## 7. Overview of Migration Operations
 
@@ -318,9 +418,12 @@ Although the current code does not directly depend on the existence of categorie
 | `category` | Transfer product categories | Required |
 | `post` | Transfer posts | Required |
 | `product` | Transfer products | Required |
+| `customer` | Transfer customers and addresses | Required |
+| `order` | Transfer orders and order line items | Required |
+| `comment` | Transfer post comments and product reviews | Required |
 | `clear` | Clear some tables and data | Requires user confirmation |
 
-For the `group`, `category`, `post`, and `product` operations, if the table of the corresponding model already contains records, the command stops with an error message.
+For the `group`, `category`, `post`, `product`, `customer`, `order`, and `comment` operations, if the table of the corresponding model already contains records, the command stops with an error message.
 
 For example:
 
@@ -362,15 +465,22 @@ According to the current code, the following tables and models are affected:
 
 - The `category_product` pivot table
 - The `group_post` pivot table
-- `Category`
-- `Group`
-- `Post`
-- `Creator`
-- `Invoice`
-- `Order`
-- `Product`
+- `comments`
+- `addresses`
+- `orders`
+- `invoices`
+- `payments`
+- `media`
+- `categories`
+- `groups`
+- `posts`
+- `products`
+- `customers`
+- `creators`
 
-Pivot tables are cleared with `TRUNCATE`, and models are cleared using `truncate()`.
+All rows in these tables are deleted with the `DELETE` statement through the `emptyTable()` helper. The command does not use `TRUNCATE`, because `TRUNCATE` needs the `DROP` privilege, which the application database user may not have.
+
+The clear operation also deletes customer records and addresses.
 
 ### 8.2. Important Warning About the clear Operation
 
@@ -378,7 +488,7 @@ Pivot tables are cleared with `TRUNCATE`, and models are cleared using `truncate
 **This command is not designed for selective or safe clearing.**
 
 - Data in the listed tables is deleted.
-- Order and invoice data are also included in the clear list.
+- Order, invoice, customer, address, comment, payment, and media records are also included in the clear list.
 - Clearing may affect data relationships and integrity.
 - Other pivot tables that are not specified in the code are not necessarily cleared.
 - Media files and storage folders are not generally cleared in the `clear` operation.
@@ -565,6 +675,28 @@ If runtime errors occur, check the PHP version, the MySQL or MariaDB version, th
 
 Also make sure that the structure of the database columns and relationships is compatible with the current Avandora models.
 
+### 12.8. Skipped Records
+
+Some records are skipped during the migration. The command prints a warning for each skipped order, line item, or comment. Check the command output for lines such as the following:
+
+
+
+```text
+Skipped order 123: unsupported status wc-checkout-draft
+Skipped item of order 123: product 456 not found
+Skipped comment 789: target 10 not found
+```
+
+Common causes:
+
+- The order is a draft checkout order.
+- The order customer or product was not migrated.
+- The comment post or product was not migrated.
+
+Solution:
+
+Run the `customer`, `product`, `post`, and `comment` operations in the recommended order, and check the warnings after each operation.
+
 ## 13. Important Notes and Limitations
 
 The following items relate to the current implementation and must be considered before migrating a live site.
@@ -581,11 +713,13 @@ The IDs of the source records are used directly in the target models.
 
 If an ID is already in use in the target database, a duplicate primary key error may occur or data relationships may be corrupted.
 
-### 13.3. Incomplete Transfer of Product Features
+### 13.3. Incomplete Transfer of Store Features
 
-In the current code, the transfer of advanced WooCommerce features, product variables and variations (Variations), discounts, taxes, coupons, orders, and transaction history is not implemented.
+In the current code, the transfer of advanced WooCommerce features, product variables and variations (Variations), discounts, taxes, coupons, and transaction history is not implemented.
 
-In addition, the code for transferring additional product data is explicitly still under development.
+Orders and order line items are migrated, but product variations are not. An order line uses the parent product ID, and the variation attributes are stored as JSON in `orders.data`.
+
+Customer passwords are not migrated. WordPress state and city names are kept as text in `addresses.data`; the `state_id` and `city_id` fields stay empty because they do not reliably map to Avandora states and cities.
 
 ### 13.4. Status of Posts and Products
 
@@ -624,6 +758,12 @@ After the operation finishes, check the following items:
 - [ ] Product SKU and inventory have been transferred correctly.
 - [ ] Product images and galleries are visible.
 - [ ] The association of products with categories is correct.
+- [ ] Customers have been transferred with the correct name, email, and addresses.
+- [ ] Customer mobile numbers are correct, and unusable numbers are left empty.
+- [ ] Orders have been transferred with the correct customer, status, total, and line items.
+- [ ] Skipped orders, line items, and comments have been reviewed from the command output.
+- [ ] Post comments and product reviews have been transferred and linked to the correct post or product.
+- [ ] Customers know that they must reset their password after the migration.
 - [ ] The required redirects have been created.
 - [ ] Old and new URLs have been reviewed from an SEO perspective.
 - [ ] Laravel and server error logs have been checked.
@@ -633,7 +773,7 @@ After the operation finishes, check the following items:
 
 ## 15. Summary
 
-To migrate data from WordPress and WooCommerce to Avandora, first install and activate the `xshift` plugin on the source site. Then, in the Avandora project folder, run the migration operations in the order of groups, categories, posts, and products.
+To migrate data from WordPress and WooCommerce to Avandora, first install and activate the `xshift` plugin on the source site. Then, in the Avandora project folder, run the migration operations in the order of groups, categories, posts, products, customers, orders, and comments.
 
 Sample commands:
 
@@ -644,6 +784,9 @@ php artisan xshift group https://wp.example.com/
 php artisan xshift category https://wp.example.com/
 php artisan xshift post https://wp.example.com/
 php artisan xshift product https://wp.example.com/
+php artisan xshift customer https://wp.example.com/
+php artisan xshift order https://wp.example.com/
+php artisan xshift comment https://wp.example.com/
 ```
 
 If the target tables already contain data, the corresponding operation stops. In this situation, before any clearing, create a backup and review the effect of the `clear` operation on the existing data.
