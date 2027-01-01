@@ -6,16 +6,19 @@ hero:
   name: "Avandora v4"
   text: "Avandora developer & consumer document"
   tagline: Very customizable and easy to use shopping system, open source project based on laravel
+  image:
+    src: /logo.svg
+    alt: Avandora
   actions:
     - theme: brand
       text: Getting started
-      link: /01-getting-started
+      link: /01-getting-started/
     - theme: alt
       text: Consumer document
-      link: /02-consumer
+      link: /02-consumer/
     - theme: alt
       text: Developer document
-      link: /03-developer
+      link: /03-developer/
 
 features:
   - title: Agile, Rapid Development

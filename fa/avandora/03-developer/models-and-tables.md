@@ -64,7 +64,7 @@ features:
 
   - title: Customer
     details: مشتریان
-    link: /03-developer/models/custmer.md
+    link: /03-developer/models/customer.md
     linkText: مطالعه مستندات
 
   - title: Discount

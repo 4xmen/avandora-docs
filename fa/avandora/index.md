@@ -3,20 +3,23 @@
 layout: home
 
 hero:
-  name: "Avandora v3"
+  name: "Avandora v4"
   text: "Avandora developer & consumer document"
   tagline: سیستم فروشگاهی متن‌باز، بسیار قابل‌سفارشی‌سازی و آسان برای استفاده که بر پایهٔ Laravel ساخته شده است.
 
+  image:
+    src: /logo.svg
+    alt: Avandora
   actions:
     - theme: brand
       text: شروع کار
-      link: /01-getting-started
+      link: /01-getting-started/
     - theme: alt
       text: مستندات کاربر
-      link: /02-consumer
+      link: /02-consumer/
     - theme: alt
       text: مستندات توسعه دهنده
-      link: /03-developer
+      link: /03-developer/
 
 features:
   - title: توسعه چابک و سریع

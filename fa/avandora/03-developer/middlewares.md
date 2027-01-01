@@ -9,7 +9,7 @@ features:
 
   - title: BlockAIBots
     details: شناسایی و مسدودسازی خزنده‌های شناخته‌شده هوش مصنوعی با قابلیت فعال‌سازی از طریق تنظیمات محیطی
-    link: ./middleware/block-ai-bots.md
+    link: ./middleware/block-ai-bot.md
     linkText: مطالعه مستندات
 
   - title: IgnoreFirstPage
@@ -29,7 +29,7 @@ features:
 
   - title: VisitorCounter
     details: ثبت و به‌روزرسانی اطلاعات بازدیدکنندگان، مشخصات مرورگر و سیستم‌عامل، اطلاعات ارجاع و مدیریت حالت در دست ساخت
-    link: ./middleware/visitor-counter.md
+    link: ./middleware/visitor.md
     linkText: مطالعه مستندات
 ---
 

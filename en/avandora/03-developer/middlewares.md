@@ -9,7 +9,7 @@ features:
 
   - title: BlockAIBots
     details: Detects and blocks known AI crawlers, with the option to enable it through environment settings
-    link: ./middleware/block-ai-bots.md
+    link: ./middleware/block-ai-bot.md
     linkText: Read the documentation
 
   - title: IgnoreFirstPage
@@ -29,7 +29,7 @@ features:
 
   - title: VisitorCounter
     details: Records and updates visitor information, browser and operating system details, referral information, and maintenance-mode settings
-    link: ./middleware/visitor-counter.md
+    link: ./middleware/visitor.md
     linkText: Read the documentation
 ---
 
