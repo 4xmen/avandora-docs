@@ -51,10 +51,11 @@
   --vp-c-default-3: var(--vp-c-gray-3);
   --vp-c-default-soft: var(--vp-c-gray-soft);
 
-  --vp-c-brand-1: var(--vp-c-indigo-1);
-  --vp-c-brand-2: var(--vp-c-indigo-2);
-  --vp-c-brand-3: var(--vp-c-indigo-3);
-  --vp-c-brand-soft: var(--vp-c-indigo-soft);
+  /* Avandora leaf palette: text, hover, fill */
+  --vp-c-brand-1: #046c4e;
+  --vp-c-brand-2: #07704d;
+  --vp-c-brand-3: #098259;
+  --vp-c-brand-soft: rgba(14, 159, 110, 0.14);
 
   --vp-c-tip-1: var(--vp-c-brand-1);
   --vp-c-tip-2: var(--vp-c-brand-2);
@@ -73,6 +74,35 @@
 }
 
 /**
+ * Dark theme: deep teal surfaces from the Avandora panel
+ * -------------------------------------------------------------------------- */
+
+.dark {
+  --vp-c-bg: #0f1f1e;
+  --vp-c-bg-alt: #0b1817;
+  --vp-c-bg-elv: #142a29;
+  --vp-c-bg-soft: #18302e;
+
+  --vp-c-text-1: #eaf4f1;
+  --vp-c-text-2: #a3bdb8;
+  --vp-c-text-3: #6f8a85;
+
+  --vp-c-border: #5f807b;
+  --vp-c-divider: #2a4542;
+  --vp-c-gutter: #0b1817;
+
+  --vp-c-default-1: #365753;
+  --vp-c-default-2: #2a4542;
+  --vp-c-default-3: #213a37;
+  --vp-c-default-soft: rgba(111, 138, 133, 0.16);
+
+  --vp-c-brand-1: #31c48d;
+  --vp-c-brand-2: #84e1bc;
+  --vp-c-brand-3: #098259;
+  --vp-c-brand-soft: rgba(49, 196, 141, 0.16);
+}
+
+/**
  * Component: Button
  * -------------------------------------------------------------------------- */
 
@@ -82,10 +112,10 @@
   --vp-button-brand-bg: var(--vp-c-brand-3);
   --vp-button-brand-hover-border: transparent;
   --vp-button-brand-hover-text: var(--vp-c-white);
-  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
+  --vp-button-brand-hover-bg: #07704d;
   --vp-button-brand-active-border: transparent;
   --vp-button-brand-active-text: var(--vp-c-white);
-  --vp-button-brand-active-bg: var(--vp-c-brand-1);
+  --vp-button-brand-active-bg: #046c4e;
 }
 
 /**
@@ -96,16 +126,24 @@
   --vp-home-hero-name-color: transparent;
   --vp-home-hero-name-background: -webkit-linear-gradient(
     120deg,
-    #bd34fe 30%,
-    #41d1ff
+    #046c4e 30%,
+    #0e9f6e
   );
 
   --vp-home-hero-image-background-image: linear-gradient(
     -45deg,
-    #bd34fe 50%,
-    #47caff 50%
+    rgba(14, 159, 110, 0.35) 50%,
+    rgba(216, 242, 106, 0.35) 50%
   );
   --vp-home-hero-image-filter: blur(44px);
+}
+
+.dark {
+  --vp-home-hero-name-background: -webkit-linear-gradient(
+    120deg,
+    #31c48d 30%,
+    #d8f26a
+  );
 }
 
 @media (min-width: 40rem) {

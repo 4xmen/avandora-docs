@@ -30,10 +30,6 @@ features:
     details: System helper function
     link: ./helper-functions.md
     linkText: View
-  - title: Controllers
-    details: Controllers
-    link: ./controller
-    linkText: View
 ---
 
 # Developer documents

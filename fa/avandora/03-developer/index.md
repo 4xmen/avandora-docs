@@ -30,10 +30,6 @@ features:
     details: توابع تسهیل کننده سامانه
     link: ./helper-functions.md
     linkText: مشاهده  
-  - title: Controllers
-    details: کنترلر‌ها
-    link: ./controller
-    linkText: مشاهده
 ---
 
 # Developer documents
